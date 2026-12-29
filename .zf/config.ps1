@@ -21,7 +21,9 @@ $PesterCodeCoveragePaths = @(
 $PowerShellModulesToPublish = @(
     @{
         ModulePath = "$here/module/ZeroFailed.Build.Python.psd1"
-        FunctionsToExport = @("*")
+        FunctionsToExport = @(
+            "Get-PythonPackagePreReleaseLabelFromSemVer"
+        )
         CmdletsToExport = @()
         AliasesToExport = @()
     }
