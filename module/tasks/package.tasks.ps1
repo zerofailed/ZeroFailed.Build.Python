@@ -20,8 +20,8 @@ task BuildPythonPackages -If { $PythonProjectDir -ne "" -and !$SkipBuildPythonPa
     # even if GitVersion does not
     $safePreReleaseLabel = Get-PythonPackagePreReleaseLabelFromSemVer -PreReleaseLabel $GitVersion.PreReleaseLabel
 
-    $PythonPackagePreReleaseTag = [string]::IsNullOrEmpty($PythonPackagePreReleaseTag) ? ("{0}{1}" -f $safePreReleaseLabel, $GitVersion.PreReleaseNumber) : $PythonPackagePreReleaseTag
-    $pythonPackageVersion = "$($GitVersion.MajorMinorPatch)$PythonPackagePreReleaseTag"
+    $_preReleaseTag = [string]::IsNullOrEmpty($PythonPackagePreReleaseTag) ? ("{0}{1}" -f $safePreReleaseLabel, $GitVersion.PreReleaseNumber) : $PythonPackagePreReleaseTag
+    $pythonPackageVersion = "$($GitVersion.MajorMinorPatch)$_preReleaseTag"
 
     Write-Build White "Building Python packages with version: $pythonPackageVersion"
     if ($PythonProjectManager -eq "uv") {
