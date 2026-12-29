@@ -22,15 +22,23 @@ function _runBehave
 
     New-Item -Path $testReportsPath -ItemType Directory | Out-Null
 
+    $coverageArgs = @(
+        "run"
+        "--append"
+        "--source=$PythonSourceDirectory"
+    )
+    if ($CoverageOmit) {
+        $coverageArgs += "--omit=$CoverageOmit"
+    }
+    if ($CoverageInclude) {
+        $coverageArgs += "--include=$CoverageInclude"
+    }
+
     try {
         exec {
             & $ToolPath run `
                 coverage `
-                run `
-                --append `
-                --source=$PythonSourceDirectory `
-                --omit= `
-                --include= `
+                @coverageArgs `
                 -m behave `
                 --junit `
                 --junit-directory $testReportsPath
