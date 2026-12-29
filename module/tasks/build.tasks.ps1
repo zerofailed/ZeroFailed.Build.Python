@@ -182,11 +182,16 @@ task RunFlake8 -If { $PythonProjectDir -ne "" -and !$SkipRunFlake8 } InitialiseP
     # Explicitly change directory as Flake8 does not run when Poetry has the '--directory' argument
     Set-Location $PythonProjectDir
 
+    $flake8Args = @($PythonSourceDirectory)
+    if ($PythonFlake8Args) {
+        $flake8Args += @($PythonFlake8Args | ForEach-Object { $_ -split '\s+' } | Where-Object { $_ -ne '' })
+    }
+
     if ($PythonProjectManager -eq "uv") {
-        exec { & $script:PythonUvPath run flake8 src $PythonFlake8Args }
+        exec { & $script:PythonUvPath run flake8 @flake8Args }
     }
     elseif ($PythonProjectManager -eq "poetry") {
-        exec { & $script:PoetryPath run --no-interaction -v flake8 src $PythonFlake8Args }
+        exec { & $script:PoetryPath run --no-interaction -v flake8 @flake8Args }
     }
 }
 
